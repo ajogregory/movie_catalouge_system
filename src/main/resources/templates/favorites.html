@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Favorite Movies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        h1 {
+            color: #ffcc00;
+            margin-top: 20px;
+        }
+        .movies-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .movie-card {
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            padding: 15px;
+            width: 200px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        img {
+            border-radius: 8px;
+            width: 100%;
+            height: auto;
+        }
+        h3 {
+            color: #ffcc00;
+            margin: 10px 0;
+        }
+        .btn {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-remove {
+            background-color: #ff3b3b;
+        }
+        .btn-details {
+            background-color: #007bff;
+        }
+        .btn:hover {
+            opacity: 0.85;
+        }
+        a.back-home {
+            display: inline-block;
+            margin: 20px;
+            color: #fff;
+            background-color: #28a745;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        a.back-home:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+<h1>Favorite Movies</h1>
+
+<div th:if="${#lists.isEmpty(favorites)}">
+    <p>No favorite movies yet.</p>
+</div>
+
+<div class="movies-container">
+    <div class="movie-card" th:each="fav : ${favorites}">
+        <img th:src="${fav.posterPath}" alt="Poster">
+        <h3 th:text="${fav.title}"></h3>
+
+        <!-- Remove Button -->
+        <form th:action="@{'/favorites/remove/' + ${fav.tmdbId}}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-remove">Remove</button>
+        </form>
+
+        <!-- View Details -->
+        <a th:href="@{'/movie/' + ${fav.tmdbId}}" class="btn btn-details">View Details</a>
+    </div>
+</div>
+
+<a href="/" class="back-home">Back to Home</a>
+</body>
+</html>
